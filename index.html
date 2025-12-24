@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impostor HR</title>
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Impostor HR</div>
+      <div class="hint">Pass-the-phone igra</div>
+    </header>
+
+    <!-- SETUP -->
+    <section id="screen-setup" class="screen active">
+      <h1>Postavke igre</h1>
+
+      <label class="label" for="playerCount">Koliko igrača?</label>
+      <input id="playerCount" type="number" min="3" max="20" value="5" />
+
+      <div class="card">
+        <div class="label">Kategorija</div>
+
+        <label class="radio">
+          <input type="radio" name="catMode" value="choose" checked />
+          Ja biram kategoriju
+        </label>
+
+        <label class="radio">
+          <input type="radio" name="catMode" value="random" />
+          Random kategorija
+        </label>
+
+        <div id="chooseWrap" class="mt">
+          <select id="categorySelect"></select>
+        </div>
+      </div>
+
+      <label class="label mt" for="discussionMinutes">Vrijeme rasprave (minute)</label>
+      <input id="discussionMinutes" type="number" min="1" max="20" value="5" />
+
+      <button id="startBtn" class="primary mt">Započni igru</button>
+
+      <p class="small mt">
+        Savjet: igrajte tako da svaki igrač uzme mobitel, klikne “Prikaži”, zatim “Sakrij” i preda mobitel dalje.
+      </p>
+    </section>
+
+    <!-- REVEAL -->
+    <section id="screen-reveal" class="screen">
+      <h1>Otkrivanje</h1>
+
+      <div class="card">
+        <div class="big" id="revealPlayerLabel">Igrač 1</div>
+        <div class="small" id="revealCategoryLabel">Kategorija: —</div>
+      </div>
+
+      <div id="revealCard" class="reveal hidden">
+        <div id="revealMain" class="reveal-main">—</div>
+        <div id="revealSub" class="reveal-sub">—</div>
+      </div>
+
+      <button id="revealBtn" class="primary mt">Prikaži moj pojam</button>
+      <button id="nextPlayerBtn" class="secondary mt" disabled>Sljedeći igrač</button>
+
+      <button id="allSeenBtn" class="primary mt hidden">Svi su vidjeli → Rasprava</button>
+
+      <button id="backToSetupBtn" class="link mt">← Nazad</button>
+    </section>
+
+    <!-- DISCUSS -->
+    <section id="screen-discuss" class="screen">
+      <h1>Rasprava</h1>
+
+      <div class="card">
+        <div class="small">Kategorija</div>
+        <div class="big" id="discussCategory">—</div>
+      </div>
+
+      <div class="timer">
+        <div id="timerDisplay" class="timer-display">05:00</div>
+        <button id="timerStartPause" class="primary">Start</button>
+        <button id="timerReset" class="secondary mt">Reset</button>
+      </div>
+
+      <button id="showSolutionBtn" class="danger mt">Prikaži rješenje</button>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen">
+      <h1>Rješenje</h1>
+
+      <div class="card">
+        <div class="small">Impostor je bio</div>
+        <div class="big" id="endImpostor">—</div>
+      </div>
+
+      <div class="card mt">
+        <div class="small">Pojam je bio</div>
+        <div class="big" id="endWord">—</div>
+      </div>
+
+      <div class="card mt">
+        <div class="small">Kategorija</div>
+        <div class="big" id="endCategory">—</div>
+      </div>
+
+      <button id="newGameBtn" class="primary mt">Nova igra</button>
+    </section>
+
+    <footer class="footer">
+      <span class="small">Besplatna PWA verzija — bez App Store troškova.</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
